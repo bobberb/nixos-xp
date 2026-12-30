@@ -1,0 +1,22 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+x = Window.GetWidth() / 2;
+y = Window.GetHeight() / 2;
+logo = Sprite(Image("logo.png"));
+logo.SetPosition(x - 250, y - 168, 0);
+track = Sprite(Image("track.png"));
+track.SetPosition(x - 126, y + 112, 1);
+block = Image("block.png");
+for (i = 0; i < 3; i++) {
+    blocks[i] = Sprite(block);
+}
+phase = 0;
+fun refresh() {
+    global.phase = (global.phase + 3) % 296;
+    for (i = 0; i < 3; i++) {
+        offset = global.phase - i * 19;
+        global.blocks[i].SetPosition(global.x - 120 + offset, global.y + 117, 3);
+        global.blocks[i].SetOpacity(offset >= 0 && offset <= 224);
+    }
+}
+Plymouth.SetRefreshFunction(refresh);
